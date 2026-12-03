@@ -66,15 +66,13 @@ int main()
             }
         }
 
-        // Atomic aggregation
         cnt.fetch_add(local_cnt, memory_order_relaxed);
     };
 
-    // Launch threads
     for (int tid = 0; tid < num_threads; tid++)
         threads.emplace_back(worker, tid);
 
-    // Wait for all threads to finish
+
     for (auto &t : threads)
         t.join();
 
