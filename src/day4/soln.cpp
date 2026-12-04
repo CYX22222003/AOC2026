@@ -26,11 +26,11 @@ bool check_str1(string& s, int par_size) {
 
     int n = s.size();
     string merged(par_size, '?');
-    cout << "debug: " << par_size << endl;
+    // cout << "debug: " << par_size << endl;
     for (int i = 0; i < n; i += par_size) {
         string sub = s.substr(i, par_size);
         sub.resize(par_size, '?');
-        cout << "debug: " << sub << endl;
+        // cout << "debug: " << sub << endl;
         merged = merge_string(merged, sub);
 
         if (merged.empty()) return false;
@@ -42,7 +42,6 @@ bool check_str1(string& s, int par_size) {
 int process_str1(string& s) {
     int left = 1;
     int right = s.size();
-    int res;
     for (int par_size = left; par_size <= right; par_size++) {
         if (check_str1(s, par_size)) {
             return par_size;
